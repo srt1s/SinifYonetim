@@ -1,0 +1,37 @@
+BİLİŞİM SINIFI YÖNETİM SİSTEMİ — HIZLI KURULUM REHBERİ
+======================================================
+
+Bu klasörde iki ayrı bağımsız Windows masaüstü uygulaması bulunur
+(web sitesi veya tarayıcı kullanmaz, .NET kurulumu gerektirmez):
+
+1. OgretmenPaneli.exe (Öğretmen Bilgisayarı İçin)
+--------------------------------------------------
+- İlk kurulumda bir kez "GuvenlikDuvariAc.bat" dosyasına sağ tıklayıp
+  "Yönetici olarak çalıştır" deyin (TCP 8080 ve UDP 45123 portlarına izin verir).
+- "OgretmenPaneli.exe" dosyasını çalıştırın.
+- Doğrudan masaüstü Öğretmen Yönetim Paneli penceresi açılır ve yerel ağda
+  öğrenci bağlantılarını dinlemeye başlar (tarayıcı veya web sayfası açılmaz).
+- Varsayılan Sınıf PIN Kodu: 1234 (Uygulama içindeki "⚙ Ayarlar" penceresinden değiştirilebilir).
+
+2. OgrenciIstemci.exe (Öğrenci Bilgisayarları İçin)
+---------------------------------------------------
+- "OgrenciIstemci.exe" dosyasını her öğrenci bilgisayarına kopyalayıp çalıştırın.
+- Sağ alt sistem tepsisinde (saatin yanında) durum simgesi görünür:
+    * Yeşil nokta : Öğretmen sunucusuna bağlı
+    * Sarı nokta  : Öğretmen sunucusu aranıyor / bağlanıyor
+    * Kırmızı     : Hatalı PIN kodu
+- Aynı yerel ağdaki (LAN) öğretmen bilgisayarını UDP yayın ile otomatik bulur.
+- Farklı bir alt ağda veya sabit IP kullanmak isterseniz:
+    * Tepsi simgesine çift tıklayarak Öğretmen IP, Port ve PIN bilgilerini girin, VEYA
+    * "student-config.ornek.json" dosyasının adını "student-config.json" yapıp
+      OgrenciIstemci.exe ile aynı klasöre koyun.
+
+Temel Özellikler
+----------------
+- Doğrudan Masaüstü Uygulaması (Web sitesi / tarayıcı yok)
+- Canlı Ekran İzleme (tüm sınıf ızgara görünümü + tek tıkla yüksek FPS odaklanma)
+- Uzaktan Fare ve Klavye Kontrolü (Türkçe karakter ve kısayol desteği)
+- Çalışan İşlem (Process) Listesi ve Uzaktan Kapatma (kritik sistem işlemleri korumalı)
+- Şüpheli / Yasaklı Uygulama Listesi, Anlık Uyarı ve İsteğe Bağlı Otomatik Engelleme (Sınav Modu)
+- Ekran Kilitleme (bağlantı koparsa kilit otomatik açılır; acil kilit açma: Ctrl+Alt+Shift+U)
+- Sınıf Geneli veya Tek Öğrenciye Duyuru Gönderme ve Web Sitesi Açma

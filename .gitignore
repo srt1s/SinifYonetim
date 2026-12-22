@@ -1,0 +1,9 @@
+# .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Self-contained EXEs exceed GitHub's 100 MB file limit (publish them via GitHub Releases)
+Dist/*.exe

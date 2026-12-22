@@ -1,0 +1,7 @@
+{
+  "displayName": "Masa-01",
+  "teacherHost": "192.168.1.10",
+  "teacherPort": 8080,
+  "roomPin": "1234",
+  "autoDiscover": true
+}
